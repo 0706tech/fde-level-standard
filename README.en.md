@@ -55,6 +55,7 @@ standard/     Standard text (Markdown, by year and language) and the version ind
 schema/       levels.json and JSON Schema (machine-readable)
 assets/       Five-level ladder, as a single SVG
 examples/     Job description templates and evidence-pack checklists
+skills/       Agent skill packages (SKILL.md) that apply the standard inside an agent
 .github/      Issue templates (correction / proposal / industry adapter)
 ```
 
@@ -65,6 +66,20 @@ examples/     Job description templates and evidence-pack checklists
 **Practitioners** — read `standard/2026/zh-CN/standard.md` (Chinese) and work backwards from the evidence packs.
 
 **Integrators** — depend only on `levels[].id` and `levels[].mark` in `schema/levels.json`; both value sets only grow, so they are safe to hard-code.
+
+**With an agent** — load a skill from `skills/` (see [skills/README.md](./skills/README.md)) so the agent writes the JD, places a candidate, or benchmarks the market using this standard.
+
+### Agent skills
+
+| Skill | Solves | External tools |
+|---|---|---|
+| `fde-jd-writer` | Writes a publish-ready JD for a level × track: scope, requirement marks, interview evidence, out-of-scope, failure signals | No |
+| `fde-level-assessor` | Places submitted material at a level using the bucket rule (§8.3.1), and returns gaps plus interview probes | No |
+| `fde-market-benchmark` | Demand, wording and pay comparison for the same role in a city | Optional (falls back to compiled ranges) |
+
+Everything under a skill's `references/` is derived from the standard text and
+`levels.json` and is version-checked in CI. No second copy is written by hand, and no
+scoring engine or question bank is included. Loading and rules: [skills/README.md](./skills/README.md).
 
 ## Citation
 

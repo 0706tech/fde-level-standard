@@ -1,0 +1,40 @@
+name: skills
+
+# 技能资产是标准在 Agent 货架上的对外形态：版本漂移与口径滑向「认证」都必须在 CI 拦下。
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'skills/**'
+      - 'standard/**'
+      - 'schema/**'
+      - 'examples/**'
+      - 'scripts/**'
+      - 'package.json'
+      - '.github/workflows/skills.yml'
+  pull_request:
+    paths:
+      - 'skills/**'
+      - 'standard/**'
+      - 'schema/**'
+      - 'examples/**'
+      - 'scripts/**'
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # 零依赖：不需要 npm ci
+      - name: Verify skills
+        run: node scripts/verify-skills.mjs
+
+      - name: Check derived references are in sync
+        run: node scripts/build-skills.mjs --check

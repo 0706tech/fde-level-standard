@@ -56,6 +56,7 @@ standard/     标准正文（Markdown，按年份与语言）与版本清单
 schema/       机读数据 levels.json 与 JSON Schema（供系统接入）
 assets/       五级一图流 SVG
 examples/     示例 JD 模板与证据卡清单
+skills/       Agent 技能包（SKILL.md）：在 AI 代理里直接应用本标准
 .github/      issue 模板（纠错 / 提案 / 行业适配）
 ```
 
@@ -64,6 +65,18 @@ examples/     示例 JD 模板与证据卡清单
 **企业**：按 `examples/jd-templates/` 里的模板发 JD；面试时按六张证据卡要材料。
 **从业者**：读 `standard/2026/zh-CN/standard.md`，对照自己的证据卡找缺口。
 **系统接入**：直接拉 `schema/levels.json`，只依赖 `levels[].id` 与 `levels[].mark` 两个字段做映射。
+**用 AI 代理**：加载 `skills/` 下的技能包（见 [skills/README.md](./skills/README.md)），让代理按本标准写 JD、定位级别、对标市场。
+
+### Agent 技能 / Skills
+
+| 技能 | 解决什么 | 外部工具 |
+|---|---|---|
+| `fde-jd-writer` | 按级别 × 通道生成可直接发布的 JD（责任范围、能力档位、面试证据、不负责事项、失败信号） | 不需要 |
+| `fde-level-assessor` | 按木桶规则（§8.3.1）定位材料所处级别，输出缺口与面试追问 | 不需要 |
+| `fde-market-benchmark` | 同城同类岗位的需求、用词与薪酬对标 | 可选（无工具时降级为公开整理区间） |
+
+技能里的 `references/` 全部由标准正文与 `levels.json` 派生，随版本同步校验；
+不手写第二份，也不包含评分引擎与题库。加载方式与红线见 [skills/README.md](./skills/README.md)。
 
 ## 引用 / Citation
 

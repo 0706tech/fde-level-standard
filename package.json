@@ -1,0 +1,18 @@
+{
+  "name": "fde-level-standard",
+  "version": "2026.1.0",
+  "private": true,
+  "type": "module",
+  "description": "FDE 职级体系（2026 版）· Q/0706 001-2026 · 标准正文、机读数据、示例 JD 与 Agent 技能",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build:skills": "node scripts/build-skills.mjs",
+    "check:skills": "node scripts/build-skills.mjs --check",
+    "pack:skills": "node scripts/build-skills.mjs --pack",
+    "verify:skills": "node scripts/verify-skills.mjs",
+    "verify": "node scripts/verify-skills.mjs"
+  },
+  "license": "CC-BY-4.0"
+}

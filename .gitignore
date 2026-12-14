@@ -1,0 +1,7 @@
+# 技能打包产物（由 node scripts/build-skills.mjs --pack 生成）
+dist/
+
+# 本仓零依赖，仅防御性忽略
+node_modules/
+
+.DS_Store

@@ -1,5 +1,13 @@
 # 变更记录
 
+## 未发布 / Unreleased
+
+- 新增 `skills/`：三个 Agent 技能包（JD 生成、级别与证据评估、招聘市场对标），
+  可在 Claude Code / Codex / Cursor 等支持 Agent Skills 的宿主中加载。
+- 技能内 `references/` 由标准正文与 `schema/levels.json` 派生，并用
+  `node scripts/verify-skills.mjs` 在 CI 校验版本与口径；不含评分引擎与题库。
+- **不涉及标准条款变更**（档位定义、门槛、证据要求均未改），故不升标准版本号。
+
 ## 2026.1 · 2026-10-31
 
 首版发布。
