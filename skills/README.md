@@ -81,6 +81,20 @@ listing refresh is bounded work. **If no owner is assigned for the channel inven
 listings rot within a quarter** — the quarterly check is the only defence, and it is a
 30–60 minute task, not a project.
 
+## Loading on other hosts
+
+Same source, different packaging: `node scripts/build-skills.mjs --pack --target <channel|all>`.
+
+| Channel | Target | Install / submit |
+|---|---|---|
+| Agensi | `agensi` (ZIP per skill) | upload the ZIP in the Agensi creator console |
+| Claude Marketplace | `claude` (folder bundle + `.claude-plugin/plugin.json`) | submit from `claude.ai/directory/manage` |
+| Doubao Open Platform | `doubao` (folder: `SKILL.md` + `references/`) | upload as a Skill, public listing |
+| Coze | `coze` (ZIP per skill) | skill store: apply for listing qualification, then upload |
+| Gemini CLI | `gemini` (extension manifest skeleton) | phase two, no paid mechanism |
+
+Full matrix, unverified items and refresh effort: [`../docs/PLATFORMS.md`](../docs/PLATFORMS.md).
+
 ## Licence
 
 Skill text: **CC BY 4.0** — reuse and adaptation allowed with attribution to the standard.

@@ -413,10 +413,118 @@ function collectForPack(skill) {
   return files;
 }
 
+// ── 多平台打包（2026-12-14）────────────────────────────────────────────────
+// ★ 仍然以 skills/*/SKILL.md 为唯一源：各 target 只是投影，不产生第二份内容。
+// ★ 平台的清单元数据「以门户校验结果为准」—— 这里的清单是模板，提交时按报错回填，
+//   不要在没核实前把它当成最终格式（见 docs/PLATFORMS.md 的待核实清单）。
+const PACK_TARGETS = ['agensi', 'claude', 'doubao', 'coze', 'gemini'];
+const ALL_TARGETS = [...PACK_TARGETS, 'all'];
+
+function argValue(argv, name) {
+  const i = argv.indexOf(name);
+  return i >= 0 && argv[i + 1] ? argv[i + 1] : null;
+}
+
+function readStandardVersion() {
+  const file = path.join(ROOT, 'standard', 'versions.json');
+  const list = JSON.parse(fs.readFileSync(file, 'utf8'));
+  return list[0]?.version ?? '0.0';
+}
+
+function skillSlugs() {
+  return Object.keys(SKILL_REFERENCES);
+}
+
+/** 生成 Claude plugin bundle 的清单模板（字段需按门户校验回填） */
+function claudePluginJson() {
+  return (
+    JSON.stringify(
+      {
+        name: 'fde-level-standard',
+        version: readStandardVersion(),
+        description:
+          'Agent skills derived from the FDE Level Standard (Q/0706 001-2026): JD writer, level & evidence assessor, market benchmark.',
+        author: { name: '0706 Technology (Suzhou) Co., Ltd.', url: 'https://fde.0706.tech/' },
+        license: 'CC-BY-4.0',
+        skills: skillSlugs(),
+      },
+      null,
+      2,
+    ) + '\n'
+  );
+}
+
+/** 生成 Gemini CLI extension 骨架（二期：无付费能力，仅预留入口） */
+function geminiExtensionJson() {
+  return (
+    JSON.stringify(
+      {
+        name: 'fde-level-standard',
+        version: readStandardVersion(),
+        description:
+          'FDE Level Standard skills (JD writer, level assessor, market benchmark) — community extension skeleton.',
+        repository: 'https://github.com/0706tech/fde-level-standard',
+        license: 'CC-BY-4.0',
+      },
+      null,
+      2,
+    ) + '\n'
+  );
+}
+
+function packTarget(target) {
+  const dest = path.join(DIST_DIR, target);
+  fs.mkdirSync(dest, { recursive: true });
+  const slugs = skillSlugs();
+
+  if (target === 'agensi' || target === 'coze') {
+    for (const skill of slugs) {
+      const files = collectForPack(skill);
+      const entries = files.map((f) => ({ name: f.name, data: fs.readFileSync(f.full) }));
+      const archive = zipArchive(entries);
+      fs.writeFileSync(path.join(dest, `${skill}.zip`), archive);
+      console.log(
+        `[build-skills] ✅ ${target}/${skill}.zip（${files.length} 个文件，${(archive.length / 1024).toFixed(1)} KB）`,
+      );
+    }
+    return;
+  }
+
+  if (target === 'claude' || target === 'doubao') {
+    for (const skill of slugs) {
+      const files = collectForPack(skill);
+      for (const f of files) {
+        const out = path.join(dest, skill, f.name);
+        fs.mkdirSync(path.dirname(out), { recursive: true });
+        fs.copyFileSync(f.full, out);
+      }
+    }
+    if (target === 'claude') {
+      fs.mkdirSync(path.join(dest, '.claude-plugin'), { recursive: true });
+      fs.writeFileSync(path.join(dest, '.claude-plugin', 'plugin.json'), claudePluginJson());
+    }
+    console.log(`[build-skills] ✅ ${target} 目录就绪（${slugs.length} 个技能）`);
+    return;
+  }
+
+  if (target === 'gemini') {
+    fs.writeFileSync(path.join(dest, 'gemini-extension.json'), geminiExtensionJson());
+    console.log('[build-skills] ✅ gemini 骨架已生成（二期，无付费）');
+    return;
+  }
+
+  throw new Error(`未知 target：${target}`);
+}
+
 // ── CLI ──────────────────────────────────────────────────────────────────
 function main(argv) {
   const check = argv.includes('--check');
   const pack = argv.includes('--pack');
+  const target = argValue(argv, '--target') ?? 'agensi';
+  if (!ALL_TARGETS.includes(target)) {
+    console.error(`[build-skills] ✖ 未知 --target「${target}」，可选：${ALL_TARGETS.join(' | ')}`);
+    return 1;
+  }
   const generated = generate();
 
   if (check) {
@@ -448,17 +556,9 @@ function main(argv) {
 
   if (pack) {
     fs.mkdirSync(DIST_DIR, { recursive: true });
-    for (const skill of Object.keys(SKILL_REFERENCES)) {
-      const files = collectForPack(skill);
-      const entries = files.map((f) => ({ name: f.name, data: fs.readFileSync(f.full) }));
-      const archive = zipArchive(entries);
-      const target = path.join(DIST_DIR, `${skill}.zip`);
-      fs.writeFileSync(target, archive);
-      console.log(
-        `[build-skills] ✅ ${skill}.zip（${files.length} 个文件，${(archive.length / 1024).toFixed(1)} KB）`,
-      );
-    }
-    console.log(`[build-skills] 产物目录：${path.relative(ROOT, DIST_DIR)}/`);
+    const list = target === 'all' ? PACK_TARGETS : [target];
+    for (const t of list) packTarget(t);
+    console.log(`[build-skills] 产物目录：${path.relative(ROOT, DIST_DIR)}/（target=${target}）`);
   }
   return 0;
 }
