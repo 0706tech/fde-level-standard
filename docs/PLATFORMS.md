@@ -16,7 +16,8 @@ One source (`skills/*/SKILL.md`), several projections. Nothing is hand-maintaine
 | Coze | Skill package (ZIP) or GitHub link | `coze` | Coze skill store → apply for listing qualification → publish | paid listing supported; revenue share ~70% per third-party report — unverified | **Planned** |
 | OpenAI | Apps SDK app (MCP server + optional UI) | — | Developer platform submission (automated checks + human review) | limited monetisation | **Skeleton only** |
 | Gemini CLI | `gemini-extension.json` + `GEMINI.md` + MCP | `gemini` | public Git repository (`gemini extensions install <repo>`) | none | **Skeleton only** |
-| Qianwen Office / WorkBuddy | unknown | — | no public skill submission entry found (checked 2026-12-14) | unknown | **Unverified** |
+| WorkBuddy (Tencent) | Skill package (ZIP) via open.WorkBuddy.cn | `doubao` layout as base | developer registration + identity check → ZIP upload → review (official SLA 7 working days) | paid mode after review, WeChat payout (fee ratio unverified) | **Phase 2, first batch** (verified 2026-12-21) |
+| Qianwen Office | Skill via open.qwenwork.cn ecosystem platform | `doubao` layout as base | developer registration → submit Skill / Connector / Expert kit / App / Agent SDK | unverified | **Phase 2, first batch** (verified 2026-12-21) |
 
 ## Build
 
@@ -55,8 +56,10 @@ Every target goes through the same whitelist (`ALLOWED_PACK` / `FORBIDDEN_PATH` 
    remote MCP connector is required alongside the bundle.
 2. Doubao: review SLA; whether paid skills exist; whether an enterprise entity is required.
 3. Coze: revenue share (third-party reports say ~70%); qualification document list; review SLA.
-4. Qianwen Office / WorkBuddy: whether any public skill submission entry exists at all.
-5. OpenAI: current monetisation options for listed apps.
+4. WorkBuddy: platform service fee (third-party articles say 1%, not official) and exact Skill manifest fields (naming uniqueness, folder depth, character limits, avatar spec, three-part version, bilingual i18n).
+5. Qianwen Office: submission form fields, review SLA, monetisation and revenue share, and whether an enterprise entity is required.
+   (Both platforms' submission entries were **verified on 2026-12-21**; only the details above remain unverified.)
+6. OpenAI: current monetisation options for listed apps.
 
 ## Maintenance
 
