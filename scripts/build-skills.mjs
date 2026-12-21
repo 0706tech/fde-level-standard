@@ -417,7 +417,7 @@ function collectForPack(skill) {
 // ★ 仍然以 skills/*/SKILL.md 为唯一源：各 target 只是投影，不产生第二份内容。
 // ★ 平台的清单元数据「以门户校验结果为准」—— 这里的清单是模板，提交时按报错回填，
 //   不要在没核实前把它当成最终格式（见 docs/PLATFORMS.md 的待核实清单）。
-const PACK_TARGETS = ['agensi', 'claude', 'doubao', 'coze', 'gemini'];
+const PACK_TARGETS = ['agensi', 'claude', 'doubao', 'coze', 'gemini', 'workbuddy-free', 'workbuddy-paid'];
 const ALL_TARGETS = [...PACK_TARGETS, 'all'];
 
 function argValue(argv, name) {
@@ -472,6 +472,75 @@ function geminiExtensionJson() {
   );
 }
 
+/** WorkBuddy 投影：免费/付费两套 SKU 从同一 SKILL.md 派生，不手写第二份。 */
+function parseFm(text) {
+  const m = text.match(/^---\n([\s\S]*?)\n---\n?/);
+  if (!m) throw new Error('SKILL.md frontmatter 缺失');
+  const data = {};
+  for (const line of m[1].split('\n')) {
+    const i = line.indexOf(':');
+    if (i > 0) data[line.slice(0, i).trim()] = line.slice(i + 1).trim();
+  }
+  return { data, body: text.slice(m[0].length) };
+}
+
+function workbuddySkillText(skill, tier) {
+  const source = fs.readFileSync(path.join(SKILLS_DIR, skill, 'SKILL.md'), 'utf8');
+  const { data, body } = parseFm(source);
+  const suffix = tier === 'paid' ? 'Pro' : 'Free';
+  const name = `${skill}-${tier === 'paid' ? 'paid' : 'free'}`;
+  const lines = [
+    '---',
+    `name: ${name}`,
+    `display_name: ${data.display_name || skill} ${suffix}`,
+    `display_name_en: ${data.display_name_en || skill} ${suffix}`,
+    `description: ${data.description || ''}`,
+    `description_zh: ${data.metadata_pitch_zh || '按 FDE 职级标准生成可复核结果。'}`,
+    `description_en: ${data.description || ''}`,
+    `version: ${data.version || '1.0.0'}`,
+    `author: ${data.author || '0706 Technology (Suzhou) Co., Ltd.'}`,
+    'license: CC-BY-4.0',
+    '---',
+    '',
+    body.trimStart(),
+  ];
+  if (tier === 'paid') {
+    lines.push(
+      '',
+      '## Deep edition',
+      '',
+      'This paid edition covers the full report, expanded evidence checklist, industry adapters,',
+      'interview probe bank and team baseline. It is a service deliverable, not a hiring verdict.',
+      'No price is stated here; obtain a quote through the official site.',
+      '',
+    );
+  }
+  return lines.join('\n');
+}
+
+function packWorkbuddy(target) {
+  const tier = target === 'workbuddy-paid' ? 'paid' : 'free';
+  const root = path.join(DIST_DIR, target);
+  fs.mkdirSync(root, { recursive: true });
+  for (const skill of skillSlugs()) {
+    const dest = path.join(root, `${skill}-${tier}`);
+    fs.mkdirSync(dest, { recursive: true });
+    for (const f of collectForPack(skill)) {
+      const out = path.join(dest, f.name);
+      fs.mkdirSync(path.dirname(out), { recursive: true });
+      fs.writeFileSync(out, f.name === 'SKILL.md' ? workbuddySkillText(skill, tier) : fs.readFileSync(f.full));
+    }
+    if (tier === 'paid') {
+      fs.mkdirSync(path.join(dest, 'templates'), { recursive: true });
+      fs.writeFileSync(
+        path.join(dest, 'templates', 'depth.md'),
+        '# Deep edition scope\n\n- Full report with evidence checklist\n- Industry adapters\n- Interview probe bank\n- Team baseline\n\nNo hiring verdict, no salary promise, no certificate.\n',
+      );
+    }
+    console.log(`[build-skills] ✅ ${target}/${skill}-${tier} 已生成`);
+  }
+}
+
 function packTarget(target) {
   const dest = path.join(DIST_DIR, target);
   fs.mkdirSync(dest, { recursive: true });
@@ -510,6 +579,11 @@ function packTarget(target) {
   if (target === 'gemini') {
     fs.writeFileSync(path.join(dest, 'gemini-extension.json'), geminiExtensionJson());
     console.log('[build-skills] ✅ gemini 骨架已生成（二期，无付费）');
+    return;
+  }
+
+  if (target === 'workbuddy-free' || target === 'workbuddy-paid') {
+    packWorkbuddy(target);
     return;
   }
 

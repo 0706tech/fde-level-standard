@@ -16,7 +16,8 @@ One source (`skills/*/SKILL.md`), several projections. Nothing is hand-maintaine
 | Coze | Skill package (ZIP) or GitHub link | `coze` | Coze skill store → apply for listing qualification → publish | paid listing supported; revenue share ~70% per third-party report — unverified | **Planned** |
 | OpenAI | Apps SDK app (MCP server + optional UI) | — | Developer platform submission (automated checks + human review) | limited monetisation | **Skeleton only** |
 | Gemini CLI | `gemini-extension.json` + `GEMINI.md` + MCP | `gemini` | public Git repository (`gemini extensions install <repo>`) | none | **Skeleton only** |
-| WorkBuddy (Tencent) | Skill package (ZIP) via open.WorkBuddy.cn | `doubao` layout as base | developer registration + identity check → ZIP upload → review (official SLA 7 working days) | paid mode after review, WeChat payout (fee ratio unverified) | **Phase 2, first batch** (verified 2026-12-21) |
+| WorkBuddy (Tencent) free | Skill package (ZIP), projected frontmatter | `workbuddy-free` | developer registration + identity check → ZIP upload → review (official SLA 7 working days) | free only; cannot be converted to paid later | **Phase 2, first batch** (verified 2026-12-21) |
+| WorkBuddy (Tencent) paid | Separate paid SKU, generated from same source | `workbuddy-paid` | after revenue activation (identity check + WeChat signing) → upload ZIP → review | one-time or monthly; paid assets encrypted and cloud-run; 7-day refund rule | **Phase 2, first batch** (verified 2026-12-21) |
 | Qianwen Office | Skill via open.qwenwork.cn ecosystem platform | `doubao` layout as base | developer registration → submit Skill / Connector / Expert kit / App / Agent SDK | unverified | **Phase 2, first batch** (verified 2026-12-21) |
 
 ## Build

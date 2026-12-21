@@ -88,6 +88,8 @@ Same source, different packaging: `node scripts/build-skills.mjs --pack --target
 | Channel | Target | Install / submit |
 |---|---|---|
 | Agensi | `agensi` (ZIP per skill) | upload the ZIP in the Agensi creator console |
+| WorkBuddy free | `workbuddy-free` (ZIP per skill, `-free` suffix) | upload after developer registration; free assets cannot be converted to paid |
+| WorkBuddy paid | `workbuddy-paid` (ZIP per skill, `-paid` suffix) | upload after revenue activation; one-time or monthly, separate SKU from the free one |
 | Claude Marketplace | `claude` (folder bundle + `.claude-plugin/plugin.json`) | submit from `claude.ai/directory/manage` |
 | Doubao Open Platform | `doubao` (folder: `SKILL.md` + `references/`) | upload as a Skill, public listing |
 | Coze | `coze` (ZIP per skill) | skill store: apply for listing qualification, then upload |

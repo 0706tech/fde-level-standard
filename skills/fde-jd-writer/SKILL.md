@@ -1,5 +1,9 @@
 ---
 name: fde-jd-writer
+display_name: FDE JD 生成
+display_name_en: FDE JD Writer
+version: 1.0.0
+author: 0706 Technology (Suzhou) Co., Ltd.
 description: Writes a publish-ready job description for a Forward Deployed Engineer role using the FDE Level Standard (Q/0706 001-2026). Use when an employer needs a job posting, JD, or interview evidence list for an FDE, delivery engineer, technical consultant, or solution consultant at a specific level (L1-L5) and track (technical or business).
 license: CC-BY-4.0
 metadata:

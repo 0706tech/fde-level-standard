@@ -1,5 +1,9 @@
 ---
 name: fde-level-assessor
+display_name: FDE 级别与证据评估
+display_name_en: FDE Level & Evidence Assessor
+version: 1.0.0
+author: 0706 Technology (Suzhou) Co., Ltd.
 description: Places a candidate's submitted material at a level of the FDE Level Standard (Q/0706 001-2026) using the standard's own evidence rules, and returns the gap list plus interview probes. Use when reviewing an FDE, delivery engineer, or solution consultant against a job description, or when a practitioner wants to locate their own standing and gaps.
 license: CC-BY-4.0
 metadata:

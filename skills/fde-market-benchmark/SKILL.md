@@ -1,5 +1,9 @@
 ---
 name: fde-market-benchmark
+display_name: FDE 招聘市场对标
+display_name_en: FDE Market Benchmark
+version: 1.0.0
+author: 0706 Technology (Suzhou) Co., Ltd.
 description: Benchmarks live market demand and pay for Forward Deployed Engineer roles against the FDE Level Standard (Q/0706 001-2026), using job-listing and company-data tools when the host provides them. Use when deciding whether to open an FDE role, what to title it, which requirements the market actually asks for, or how a level's pay band compares with current postings in a city.
 license: CC-BY-4.0
 metadata:
